@@ -17,8 +17,8 @@ Attribute VB_Name = "modLayoutMockup"
 
 Option Explicit
 
-Public Const MOD_LAYOUT_VERSION As String = "v3.4.1"
-Public Const DOC_VERSION As String = "v0.1.0"
+Public Const MOD_LAYOUT_VERSION As String = "v3.5.0"
+Public Const DOC_VERSION As String = "v0.2.0"
 
 
 ' =====================================================
@@ -124,18 +124,38 @@ Public Sub CreaLayoutMockup()
 
     ' ---- Sezione Dati DPI ----
     Dim yBase As Single: yBase = y0 + 70
-    Dim lblW As Single: lblW = 180
-    Dim valW As Single: valW = pageW - 200
+    Dim lblW As Single: lblW = 120
+    Dim valW As Single: valW = 135 'pageW - 200
     Dim rH As Single: rH = 18
+    Dim rrH As Single: rrH = 16
 
-    Call AddRow(sh, x0, yBase + rH * 0, lblW, valW, "Modello", "{{Model}}")
-    Call AddRow(sh, x0, yBase + rH * 1, lblW, valW, "Produttore", "{{Manufacturer}}")
-    Call AddRow(sh, x0, yBase + rH * 2, lblW, valW, "Serial Number", "{{Serial Number}}")
-    Call AddRow(sh, x0, yBase + rH * 3, lblW, valW, "Data di fabbricazione", "{{Date of Manufacture}}")
-    Call AddRow(sh, x0, yBase + rH * 4, lblW, valW, "Data di acquisto", "{{Date of Purchase}}")
-    Call AddRow(sh, x0, yBase + rH * 5, lblW, valW, "Prima messa in servizio", "{{Date of First Use}}")
-    Call AddRow(sh, x0, yBase + rH * 6, lblW, valW, "Prossima ispezione", "{{Next Ispection Date}}")
-    Call AddRow(sh, x0, yBase + rH * 7, lblW, valW, "Data ritiro prevista", "{{Date for retirement}}")
+    Call AddRow(sh, x0, yBase + rH * 0, lblW, valW, "Modello", "{{Model}}", rrH)
+    Call AddRow(sh, x0, yBase + rH * 1, lblW, valW, "Produttore", "{{Manufacturer}}", rrH)
+    Call AddRow(sh, x0, yBase + rH * 2, lblW, valW, "Data di fabbricazione", "{{Date of Manufacture}}", rrH)
+    Call AddRow(sh, x0, yBase + rH * 3, lblW, valW, "Data di acquisto", "{{Date of Purchase}}", rrH)
+    Call AddRow(sh, x0, yBase + rH * 4, lblW, valW, "Prima messa in servizio", "{{Date of First Use}}", rrH)
+    Call AddRow(sh, x0, yBase + rH * 5, lblW, valW, "Prossima ispezione", "{{Next Ispection Date}}", rrH)
+    Call AddRow(sh, x0, yBase + rH * 6, lblW, valW, "Data ritiro prevista", "{{Date for retirement}}", rrH)
+    
+    Dim valWW As Single: valWW = pageW - lblW - 10  ' last line is as wide as possible; 10 is the separator between label and value
+    Call AddRow(sh, x0, yBase + rH * 7, lblW, valWW, "Serial Number", "{{Serial Number}}", rrH)
+    
+    ' Nuovo: Campo Commenti
+    Dim commLeft As Single: commLeft = x0 + lblW + valW + 20
+    Dim commTop As Single: commTop = yBase
+    Dim commW As Single: commW = x0 + pageW - commLeft
+    Dim commH As Single: commH = (rH * 6) + rrH
+
+    Dim comm As Shape
+    Set comm = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, commLeft, commTop, commW, commH)
+    comm.Name = "CommentiBox"
+    With comm.TextFrame2
+        '.MarginLeft = 8: .MarginRight = 8: .MarginTop = 6: .MarginBottom = 6
+        .TextRange.text = "Commenti:" & vbCrLf & "{{Comments}}"
+        .TextRange.Font.Size = 11
+        .TextRange.ParagraphFormat.Alignment = msoAlignLeft
+    End With
+    comm.line.ForeColor.RGB = RGB(220, 220, 220)
 
     ' ---- Fascia esito ----
     Dim es As Shape
@@ -217,7 +237,7 @@ Public Sub CreaLayoutMockup()
     Set ann = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, x0, annTop, leftW, annH)
     ann.Name = "AnnotazioniBox"
     With ann.TextFrame2
-        .MarginLeft = 8: .MarginRight = 8: .MarginTop = 6: .MarginBottom = 6
+        '.MarginLeft = 8: .MarginRight = 8: .MarginTop = 6: .MarginBottom = 6
         .TextRange.text = "Annotazioni:" & vbCrLf & "{{Annotazioni}}"
         .TextRange.Font.Size = 11
         .TextRange.ParagraphFormat.Alignment = msoAlignLeft
@@ -300,16 +320,18 @@ End Sub
 ' ===============================
 Private Sub AddRow(ByVal sh As Worksheet, ByVal X As Single, ByVal Y As Single, _
                    ByVal wLbl As Single, ByVal wVal As Single, _
-                   ByVal labelText As String, ByVal valueText As String)
+                   ByVal labelText As String, ByVal valueText As String, _
+                   ByVal intH As Single)
     Dim lb As Shape, vl As Shape
-    Set lb = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, X, Y, wLbl, 16)
+    Set lb = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, X, Y, wLbl, intH)
     lb.TextFrame2.TextRange.text = labelText
     lb.TextFrame2.MarginTop = 1
     lb.Fill.ForeColor.RGB = RGB(230, 230, 230)
     lb.line.ForeColor.RGB = RGB(200, 200, 200)
 
-    Set vl = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, X + wLbl + 10, Y, wVal, 16)
+    Set vl = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, X + wLbl + 10, Y, wVal, intH)
     vl.TextFrame2.TextRange.text = valueText
     vl.TextFrame2.MarginTop = 1
+    vl.Fill.ForeColor.RGB = RGB(238, 238, 238)
     vl.line.Visible = msoFalse
 End Sub
