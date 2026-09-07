@@ -11,6 +11,7 @@ DPIsp/
 	├── LICENSE
 	├── LICENSE_MIT.txt
 	├── README.md
+	├── IlProcessoIspettivo_DPI.pdf
 	├── .gitattributes
 	├── src
 	└── DPIsp/
