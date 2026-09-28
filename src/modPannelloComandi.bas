@@ -18,7 +18,7 @@ Attribute VB_Name = "modPannelloComandi"
 Option Explicit
 
 Public Const CREDITS As String = "Under GNU GPLv3 (see LICENSE_GPL), Copyright (c) 2026 Domenico Longo"
-Public Const APPVER As String = "v1.0.7"
+Public Const APPVER As String = "v1.0.8"
 Public Const MOD_BUTTON_PANEL_VERSION As String = "v2.7.2"
 Public Const MOD_MOUSESCROLL_VERSION As String = "v1.0.8"
 
