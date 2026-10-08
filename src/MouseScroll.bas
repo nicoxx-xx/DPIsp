@@ -68,7 +68,6 @@ Option Private Module
 
 'https://github.com/cristianbuse/VBA-UserForm-MouseScroll/issues/41
 #Const CompilerError35010 = False
-
 #If Mac Then 'Placeholders
     Public Function EnableMouseScroll(ByVal uForm As MSForms.UserForm _
                                     , Optional ByVal passScrollToParentAtMargins As Boolean = True _
@@ -81,8 +80,8 @@ Option Private Module
 #Else
 
 Private Type POINTAPI
-    X As Long
-    Y As Long
+    x As Long
+    y As Long
 End Type
 
 'API declarations
@@ -130,7 +129,7 @@ End Type
     Private Declare Function WindowFromPoint Lib "user32" (ByVal xPoint As Long, ByVal yPoint As Long) As Long
 #End If
 #If CompilerError35010 And x64 Then
-    Private Declare PtrSafe Function VirtualAlloc Lib "kernel32" (lpAddress As Any, ByVal dwSize As LongPtr, ByVal flAllocationType As Long, ByVal flProtect As Long) As LongPtr
+    Private Declare PtrSafe Function VirtualAlloc Lib "kernel32" (ByVal lpAddress As LongPtr, ByVal dwSize As LongPtr, ByVal flAllocationType As Long, ByVal flProtect As Long) As LongPtr
     Private Declare PtrSafe Function GetEnvironmentVariable Lib "kernel32" Alias "GetEnvironmentVariableA" (ByVal lpName As String, ByVal lpBuffer As String, ByVal nSize As Long) As Long
     Private Declare PtrSafe Function SetEnvironmentVariable Lib "kernel32" Alias "SetEnvironmentVariableA" (ByVal lpName As String, ByVal lpValue As String) As Long
 #End If
@@ -309,17 +308,18 @@ End Sub
 '*******************************************************************************
 Private Sub HookMouseIfNeeded()
 #If x64 Then
-    Const ctrlASM As Long = &H894C&
     Const lateBindOffset As LongLong = 55
 #Else
-    Const ctrlASM As Long = &HD0FF&
     Const lateBindOffset As Long = 22
 #End If
+    Static ctrlASM As Long
+    Static ctrlASM2 As Long
     Static o As IUnknown
     Static vtbl(0 To 2) As LongPtr
     Static vtblptr As LongPtr
     Static hHookAddr As LongPtr
     Static aPtr As LongPtr
+    Static aPtr2 As LongPtr
     Static retAddr As LongPtr
     Static mProcObj As New MouseOverControl
     Static tID As Long
@@ -327,12 +327,19 @@ Private Sub HookMouseIfNeeded()
     Dim flagAddr As LongPtr
     Dim oPtrAddr As LongPtr
     Dim mPtr As LongPtr
-    Dim aPtr2 As LongPtr
     Dim needsASM As Boolean: needsASM = (aPtr = NullPtr)
     '
 #If Not CompilerError35010 Then
+    #If x64 Then
+        MouseProcEntryASM
+    #Else
+        MouseProcEntryASM 0, 0, 0
+    #End If
     mPtr = VBA.Int(AddressOf MouseProcEntryASM)
+    If Not needsASM Then needsASM = (VBA.Int(AddressOf MouseProcASM1) <> aPtr) _
+                                 Or (VBA.Int(AddressOf MouseProcASM2) <> aPtr2)
     If Not needsASM Then needsASM = (MemLongPtr(aPtr + 10) And &HFFFF&) <> ctrlASM
+    If Not needsASM Then needsASM = (MemLongPtr(aPtr2 + 10) And &HFFFF&) <> ctrlASM2
 #End If
     '
     If needsASM Then
@@ -340,11 +347,13 @@ Private Sub HookMouseIfNeeded()
         Const MEM_COMMIT As Long = &H1000
         Const PAGE_EXECUTE_READWRITE As Long = &H40
         Dim buff As String: buff = Space$(21)
-        Dim l As Long:      l = GetEnvironmentVariable("MouseScroll", buff, 20)
+        Dim vKey As String: vKey = "MouseScroll" & CStr(VarPtr(m_hookOnFlag))
+        Dim l As Long:      l = GetEnvironmentVariable(vKey, buff, 20)
         '
         If l = 0 Then
-            aPtr = VirtualAlloc(0, 160, MEM_COMMIT, PAGE_EXECUTE_READWRITE)
-            SetEnvironmentVariable "MouseScroll", CStr(aPtr)
+            aPtr = VirtualAlloc(NullPtr, 160, MEM_COMMIT, PAGE_EXECUTE_READWRITE)
+            If aPtr = NullPtr Then Exit Sub
+            SetEnvironmentVariable vKey, CStr(aPtr)
         Else
             aPtr = CLngLng(Left$(buff, l))
         End If
@@ -358,7 +367,6 @@ Private Sub HookMouseIfNeeded()
         aPtr2 = VBA.Int(AddressOf MouseProcASM2)
 #End If
 #If x64 Then
-        MouseProcEntryASM
         MemLongPtr(aPtr) = &H8244C8948^        '48 89 4C 24 08       ;MOV QWORD PTR [RSP+08],RCX
         MemLongPtr(aPtr + 5) = &H1024548948^   '48 89 54 24 10       ;MOV QWORD PTR [RSP+10],RDX
         MemLongPtr(aPtr + 10) = &H182444894C^  '4C 89 44 24 18       ;MOV QWORD PTR [RSP+18],R8
@@ -381,8 +389,8 @@ Private Sub HookMouseIfNeeded()
         MemLongPtr(aPtr + 69) = &HB948&        '48 B9                ;MOV RCX,0...
         oPtrAddr = aPtr + 71
         MemLongPtr(aPtr + 79) = &HB848&        '48 B8                ;MOV RAX,0...
+        MemLongPtr(aPtr + 83) = &HE0FF000000000000^ 'FF E0           ;JMP RAX (write at aPtr + 89 without exceeding 91 boundary)
         MemLongPtr(aPtr + 81) = aPtr2
-        MemLongPtr(aPtr + 89) = &HE0FF&        'FF E0                ;JMP RAX
         '
         MemLongPtr(aPtr2) = &H824548B48^       '48 8B 54 24 08       ;MOV RDX,QWORD PTR [RSP+08]
         MemLongPtr(aPtr2 + 5) = &H1024448B4C^  '4C 8B 44 24 10       ;MOV R8,QWORD PTR [RSP+10]
@@ -396,7 +404,6 @@ Private Sub HookMouseIfNeeded()
         MemLongPtr(aPtr2 + 33) = &H5D&         '5D                   ;POP RBP
         retAddr = aPtr2 + 34
 #Else
-        MouseProcEntryASM 0, 0, 0
         MemLongPtr(aPtr) = &H68&               '68                   ;PUSH 0...
         hHookAddr = aPtr + 1
         MemLongPtr(aPtr + 5) = &HB8&           'B8                   ;MOV EAX,0...
@@ -408,8 +415,8 @@ Private Sub HookMouseIfNeeded()
         MemLongPtr(aPtr + 20) = &H374&         '74 03                ;JE ... ;Skip RET
         MemLongPtr(aPtr + 22) = &HCC2&         'C2 0C 00             ;RET 000C
         MemLongPtr(aPtr + 25) = &HB8&          'B8                   ;MOV EAX,0...
+        MemLongPtr(aPtr + 28) = &HE0FF0000     'FF E0                ;JMP EAX (write at aPtr + 30 without exceeding 33 boundary)
         MemLongPtr(aPtr + 26) = aPtr2
-        MemLongPtr(aPtr + 30) = &HE0FF&        'FF E0                ;JMP EAX
         '
         MemLongPtr(aPtr2) = &H1C6&             'C6 01 00             ;MOV BYTE PTR [ECX],00
         MemLongPtr(aPtr2 + 3) = &H2434FF       'FF 34 24             ;PUSH DWORD PTR [ESP] ;push return address
@@ -426,11 +433,14 @@ Private Sub HookMouseIfNeeded()
         MemLongPtr(oPtrAddr) = ObjPtr(mProcObj)
         MemLongPtr(uHookAddr) = GetProcAddress(GetModuleHandle("user32"), "UnhookWindowsHookEx")
         tID = GetCurrentThreadId()
-    End If
-    If vtblptr = NullPtr Then 'Set up state loss detection
+        '
+        ctrlASM = CLng(MemLongPtr(aPtr + 10) And &HFFFF&)
+        ctrlASM2 = CLng(MemLongPtr(aPtr2 + 10) And &HFFFF&)
         vtbl(0) = retAddr 'IUnknown::QueryInterface
         vtbl(1) = retAddr 'IUnknown::AddRef
         vtbl(2) = aPtr    'IUnknown::Release
+    End If
+    If vtblptr = NullPtr Then 'Set up state loss detection
         vtblptr = VarPtr(vtbl(0))
         MemLongPtr(VarPtr(o)) = VarPtr(vtblptr)
     End If
@@ -496,7 +506,7 @@ Private Sub AddForm(ByVal uForm As MSForms.UserForm _
     Set subControls = New Collection
     m_controls.Add subControls, keyValue
     '
-    Dim frmCtrl As MSForms.control
+    Dim frmCtrl As MSForms.Control
     '
     For Each frmCtrl In uForm.Controls
         subControls.Add MouseOverControl.CreateFromControl(frmCtrl, hWndForm)
@@ -519,7 +529,7 @@ Private Sub RemoveForm(ByVal hWndForm As LongPtr)
         m_controls.Remove keyValue
         m_options.Remove keyValue
     End If
-    If m_hWndAllForms.count = 0 Then UnHookMouse
+    If m_hWndAllForms.Count = 0 Then UnHookMouse
 End Sub
 
 '*******************************************************************************
@@ -602,7 +612,7 @@ Public Sub ProcessMouseData(ByVal ncode As Long _
     If m_doingEvents Then Exit Sub
     '
     RemoveDestroyedForms
-    If m_hWndAllForms.count = 0 Then
+    If m_hWndAllForms.Count = 0 Then
         UnHookMouse
         Exit Sub
     End If
@@ -627,6 +637,12 @@ Public Sub ProcessMouseData(ByVal ncode As Long _
         '
         scrollAmount = GetScrollAmount(GetWheelDelta(lParam.mouseData))
         scrollAction = GetScrollAction(yWheel:=(wParam = WM_MOUSEWHEEL))
+        '
+        'Real H scroll direction fix - see issue #59
+        If wParam = WM_MOUSEHWHEEL Then
+            scrollAmount.lines = -scrollAmount.lines
+            scrollAmount.pages = -scrollAmount.pages
+        End If
         '
         If m_isLastComboOn Then
             m_lastSO = m_lastSO And Not soPassScrollToParentAtMargins
@@ -663,21 +679,21 @@ Public Sub ProcessMouseData(ByVal ncode As Long _
         Const VK_MBUTTON As Long = &H4
         '
         If wParam = WM_MBUTTONDOWN Then
-            lastX = lParam.tagMOUSEHOOKSTRUCT.pt.X
-            lastY = lParam.tagMOUSEHOOKSTRUCT.pt.Y
+            lastX = lParam.tagMOUSEHOOKSTRUCT.pt.x
+            lastY = lParam.tagMOUSEHOOKSTRUCT.pt.y
         End If
         '
         If GetKeyState(VK_MBUTTON) And &H8000 Then
             If IsShiftKeyDown() Then
-                scrollAmount.lines = sLines * Sgn(lastX - lParam.tagMOUSEHOOKSTRUCT.pt.X)
+                scrollAmount.lines = sLines * Sgn(lastX - lParam.tagMOUSEHOOKSTRUCT.pt.x)
                 If m_isLastComboOn Then GoTo DelayHookAsync
                 Call ScrollX(m_lastHoveredControl.GetControl, scrollAmount)
             Else
-                scrollAmount.lines = sLines * Sgn(lastY - lParam.tagMOUSEHOOKSTRUCT.pt.Y)
+                scrollAmount.lines = sLines * Sgn(lastY - lParam.tagMOUSEHOOKSTRUCT.pt.y)
                 Call ScrollY(m_lastHoveredControl.GetControl, scrollAmount)
             End If
-            lastX = lParam.tagMOUSEHOOKSTRUCT.pt.X
-            lastY = lParam.tagMOUSEHOOKSTRUCT.pt.Y
+            lastX = lParam.tagMOUSEHOOKSTRUCT.pt.x
+            lastY = lParam.tagMOUSEHOOKSTRUCT.pt.y
         End If
         '
         'Mouse side buttons example:
@@ -1091,7 +1107,7 @@ End Sub
 '*******************************************************************************
 'Horizontally scroll a ListBox control
 '*******************************************************************************
-Private Sub ListScrollX(ByVal lbox As MSForms.control _
+Private Sub ListScrollX(ByVal lbox As MSForms.Control _
                       , ByRef scrollAmount As SCROLL_AMOUNT)
     Const WM_KEYDOWN As Long = &H100
     Const VK_LEFT = &H25
@@ -1229,7 +1245,7 @@ Private Function GetWindowUnderCursor() As LongPtr
     #If Win64 Then
         GetWindowUnderCursor = WindowFromPoint(MemLongPtr(VarPtr(pt)))
     #Else
-        GetWindowUnderCursor = WindowFromPoint(pt.X, pt.Y)
+        GetWindowUnderCursor = WindowFromPoint(pt.x, pt.y)
     #End If
 End Function
 
