@@ -42,13 +42,6 @@ DPIsp/
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-## Important note
-
-The licence **applies only** to the original code and content created by the author. To run the program, you will need Microsoft Excel, which **is not** part of this project and is subject to Microsoft’s licence terms.
-
-© 2026 Domenico Longo
-
-
 ## MIT LICENSE INFO
 	MIT License
 	
@@ -70,3 +63,10 @@ The licence **applies only** to the original code and content created by the aut
 	OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, 
 	WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF 
 	OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Important note
+
+The licence **applies only** to the original code and content created by the author. To run the program, you will need Microsoft Excel, which **is not** part of this project and is subject to Microsoft’s licence terms.
+
+© 2026 Domenico Longo
+
