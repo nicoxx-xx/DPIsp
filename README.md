@@ -12,6 +12,7 @@ DPIsp/
 	├── LICENSE_MIT.txt
 	├── README.md
 	├── IlProcessoIspettivo_DPI.pdf
+	├── ModuloArogisPDFSmartUploader.pdf
 	├── .gitattributes
 	├── src
 	└── DPIsp/
