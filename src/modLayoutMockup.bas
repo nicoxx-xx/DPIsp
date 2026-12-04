@@ -318,18 +318,18 @@ End Sub
 ' ===============================
 ' Utility: riga etichetta/valore
 ' ===============================
-Private Sub AddRow(ByVal sh As Worksheet, ByVal X As Single, ByVal Y As Single, _
+Private Sub AddRow(ByVal sh As Worksheet, ByVal x As Single, ByVal y As Single, _
                    ByVal wLbl As Single, ByVal wVal As Single, _
                    ByVal labelText As String, ByVal valueText As String, _
                    ByVal intH As Single)
     Dim lb As Shape, vl As Shape
-    Set lb = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, X, Y, wLbl, intH)
+    Set lb = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, x, y, wLbl, intH)
     lb.TextFrame2.TextRange.text = labelText
     lb.TextFrame2.MarginTop = 1
     lb.Fill.ForeColor.RGB = RGB(230, 230, 230)
     lb.line.ForeColor.RGB = RGB(200, 200, 200)
 
-    Set vl = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, X + wLbl + 10, Y, wVal, intH)
+    Set vl = sh.Shapes.AddTextbox(msoTextOrientationHorizontal, x + wLbl + 10, y, wVal, intH)
     vl.TextFrame2.TextRange.text = valueText
     vl.TextFrame2.MarginTop = 1
     vl.Fill.ForeColor.RGB = RGB(238, 238, 238)

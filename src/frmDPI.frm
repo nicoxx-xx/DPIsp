@@ -17,6 +17,7 @@ Attribute VB_Exposed = False
 
 
 
+
 ' ==============================
 ' Copyright (C) 2026 Domenico Longo
 '
@@ -144,7 +145,7 @@ Private Sub CommandButton1_Click()
     riaDetails.Visible = False
 End Sub
 
-Private Sub txtRIA_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub txtRIA_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If (Button = 2) Then 'right mouse buttons
         showRIADetailsPanel
     End If
@@ -154,7 +155,7 @@ Private Sub txtRIA_Change()
     If riaDetails.Visible = True Then showRIADetailsPanel
 End Sub
 
-Private Sub LogoCNSAS_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub LogoCNSAS_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If (Button = 1) Or (Button = 2) Then 'left or right mouse buttons
         CloseInlineDatePicker
     End If
@@ -164,43 +165,43 @@ Private Sub UserForm_Click()
     CloseInlineDatePicker
 End Sub
 
-Private Sub cboDP_Month_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub cboDP_Month_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then  ' solo click sinistro
         Me.cboDP_Month.DropDown
     End If
 End Sub
 
-Private Sub cboDP_Year_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub cboDP_Year_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then  ' solo click sinistro
         Me.cboDP_Year.DropDown
     End If
 End Sub
 
-Private Sub cboManufacturer_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub cboManufacturer_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then  ' solo click sinistro
         Me.cboManufacturer.DropDown
     End If
 End Sub
 
-Private Sub cboModel_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub cboModel_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then  ' solo click sinistro
         Me.cboModel.DropDown
     End If
 End Sub
 
-Private Sub cboResult_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub cboResult_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then  ' solo click sinistro
         Me.cboResult.DropDown
     End If
 End Sub
 
-Private Sub cboScheda_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub cboScheda_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then  ' solo click sinistro
         Me.cboScheda.DropDown
     End If
 End Sub
 
-Private Sub cboUbicazione_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub cboUbicazione_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then  ' solo click sinistro
         Me.cboUbicazione.DropDown
     End If
@@ -863,27 +864,27 @@ Private Sub cmdChiudi_Click()
     Unload Me
 End Sub
 
-Private Sub txtDate_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub txtDate_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then OpenInlineDatePicker Me.txtDate, "dd/mm/yyyy"
 End Sub
 
-Private Sub txtDoM_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub txtDoM_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then OpenInlineDatePicker Me.txtDoM, "dd/mm/yyyy"
 End Sub
 
-Private Sub txtDoP_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub txtDoP_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then OpenInlineDatePicker Me.txtDoP, "dd/mm/yyyy"
 End Sub
 
-Private Sub txtDoFU_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub txtDoFU_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then OpenInlineDatePicker Me.txtDoFU, "dd/mm/yyyy"
 End Sub
 
-Private Sub txtNextInsp_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub txtNextInsp_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then OpenInlineDatePicker Me.txtNextInsp, "dd/mm/yyyy"
 End Sub
 
-Private Sub txtRetirement_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
+Private Sub txtRetirement_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal y As Single)
     If Button = 1 Then OpenInlineDatePicker Me.txtRetirement, "dd/mm/yyyy"
 End Sub
 
@@ -1278,12 +1279,12 @@ Private Function TryParseDate(ByVal s As String, ByRef outDate As Date) As Boole
         Exit Function
     End If
     ' Prova formati comuni: ISO e dd/mm/yyyy (accetta anche - e .)
-    Dim p() As String, Y As Long, m As Long, d As Long
+    Dim p() As String, y As Long, m As Long, d As Long
     If T Like "####-##-##" Or T Like "####/##/##" Then
         T = Replace(T, "/", "-"): p = Split(T, "-")
         If UBound(p) = 2 Then
-            Y = val(p(0)): m = val(p(1)): d = val(p(2))
-            outDate = DateSerial(Y, m, d)
+            y = val(p(0)): m = val(p(1)): d = val(p(2))
+            outDate = DateSerial(y, m, d)
             If Err.Number = 0 Then TryParseDate = True
         End If
         Err.Clear
@@ -1292,16 +1293,16 @@ Private Function TryParseDate(ByVal s As String, ByRef outDate As Date) As Boole
     T = Replace(Replace(T, ".", "/"), "-", "/")
     p = Split(T, "/")
     If UBound(p) = 2 Then
-        d = val(p(0)): m = val(p(1)): Y = val(p(2))
-        outDate = DateSerial(Y, m, d)
+        d = val(p(0)): m = val(p(1)): y = val(p(2))
+        outDate = DateSerial(y, m, d)
         If Err.Number = 0 Then TryParseDate = True
         Err.Clear
     End If
     On Error GoTo 0
 End Function
 
-Private Function DaysInMonth(ByVal Y As Long, ByVal m As Long) As Long
-    DaysInMonth = Day(DateSerial(Y, m + 1, 0))
+Private Function DaysInMonth(ByVal y As Long, ByVal m As Long) As Long
+    DaysInMonth = Day(DateSerial(y, m + 1, 0))
 End Function
 
 ' ---------- API pubblica: apri il datepicker per un TextBox ----------
@@ -1355,14 +1356,14 @@ Private Sub LoadDP_Months()
 End Sub
 
 Private Sub LoadDP_Years(ByVal aroundYear As Long)
-    Dim Y As Long, yMin As Long, yMax As Long
+    Dim y As Long, yMin As Long, yMax As Long
     yMin = aroundYear - 15: If yMin < 1900 Then yMin = 1900
     yMax = aroundYear + 150: If yMax > 2200 Then yMax = 2200
 
     cboDP_Year.Clear
-    For Y = yMin To yMax
-        cboDP_Year.AddItem CStr(Y)
-    Next Y
+    For y = yMin To yMax
+        cboDP_Year.AddItem CStr(y)
+    Next y
 End Sub
 
 Private Sub RefreshDP_Days()

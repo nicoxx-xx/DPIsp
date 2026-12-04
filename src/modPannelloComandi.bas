@@ -18,9 +18,9 @@ Attribute VB_Name = "modPannelloComandi"
 Option Explicit
 
 Public Const CREDITS As String = "Under GNU GPLv3 (see LICENSE_GPL), Copyright (c) 2026 Domenico Longo"
-Public Const APPVER As String = "v1.0.8"
+Public Const APPVER As String = "v1.1.0"
 Public Const MOD_BUTTON_PANEL_VERSION As String = "v2.7.2"
-Public Const MOD_MOUSESCROLL_VERSION As String = "v1.0.8"
+Public Const MOD_MOUSESCROLL_VERSION As String = "v1.1.0"
 
 Public gRibbon As Object ' popolato da OnRibbonLoad
 
@@ -282,12 +282,12 @@ End Sub
 
 ' === Utility per creare pulsanti ===
 Private Sub AddButton(ByVal sh As Worksheet, _
-                      ByVal X As Single, ByVal Y As Single, _
+                      ByVal x As Single, ByVal y As Single, _
                       ByVal W As Single, ByVal H As Single, _
                       ByVal testo As String, ByVal macroName As String, _
                       ByVal colorRGB As Long)
     Dim b As Shape
-    Set b = sh.Shapes.AddShape(msoShapeRoundedRectangle, X, Y, W, H)
+    Set b = sh.Shapes.AddShape(msoShapeRoundedRectangle, x, y, W, H)
     With b
         .Locked = True
         .Name = "Btn_" & Replace(testo, " ", "_")
