@@ -66,7 +66,7 @@ DPIsp/
 
 ## Important note
 
-The licence **applies only** to the original code and content created by the author. To run the program, you will need Microsoft Excel, which **is not** part of this project and is subject to Microsoft’s licence terms.
+The licences **applies only** to the original code and content created by the authors. To run the program, you will need Microsoft Excel, which **is not** part of this project and is subject to Microsoft’s licence terms.
 
 © 2026 Domenico Longo
 
