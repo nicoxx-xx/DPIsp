@@ -285,7 +285,7 @@ End Sub
 Public Sub InserisciLoghiCNSAS(ByVal sh As Worksheet)
     Dim logoPath As String
     logoPath = ThisWorkbook.path & "\LogoCNSAS.png"
-    If Dir(logoPath) = "" Then Exit Sub
+    If dir(logoPath) = "" Then Exit Sub
 
     Dim target As Shape, pic As Shape
     Dim sx As Double, sy As Double, scaleF As Double

@@ -263,14 +263,14 @@ fallback:
 End Function
 
 Private Sub EnsureFolderExists(ByVal path As String)
-    If Len(Dir(path, vbDirectory)) = 0 Then
+    If Len(dir(path, vbDirectory)) = 0 Then
         MkDir path
     End If
 End Sub
 
 Private Sub SafeDelete(ByVal filePath As String)
     On Error Resume Next
-    If Len(Dir(filePath, vbNormal)) > 0 Then Kill filePath
+    If Len(dir(filePath, vbNormal)) > 0 Then Kill filePath
     On Error GoTo 0
 End Sub
 
@@ -287,7 +287,7 @@ End Function
 Private Function CreateOnDesktop() As String
     Dim path As String
     path = Environ$("USERPROFILE") & Application.PathSeparator & "Desktop"
-    If Len(Dir(path, vbDirectory)) = 0 Then
+    If Len(dir(path, vbDirectory)) = 0 Then
         path = CurDir$ ' fallback
     End If
     CreateOnDesktop = path

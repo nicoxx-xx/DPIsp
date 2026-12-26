@@ -83,7 +83,7 @@ Private Sub EnsureFolder(ByVal p As String)
             For i = 2 To UBound(parts)
                 If Len(parts(i)) > 0 Then
                     cur = cur & "\" & parts(i)
-                    If Dir(cur, vbDirectory) = "" Then MkDir cur
+                    If dir(cur, vbDirectory) = "" Then MkDir cur
                 End If
             Next i
         End If
@@ -94,7 +94,7 @@ Private Sub EnsureFolder(ByVal p As String)
             If Len(parts(i)) > 0 Then
                 If Right$(cur, 1) <> "\" Then cur = cur & "\"
                 cur = cur & parts(i)
-                If Dir(cur, vbDirectory) = "" Then MkDir cur
+                If dir(cur, vbDirectory) = "" Then MkDir cur
             End If
         Next i
     End If
@@ -257,11 +257,11 @@ Private Function ResolveSignaturePath() As String
     override = Trim$(GetImpostazione("SignatureFile"))
     If Len(override) > 0 Then
         If InStr(override, "\") Or InStr(override, "/") Then p = override Else p = base & override
-        If Dir(p) <> "" Then ResolveSignaturePath = p: Exit Function
+        If dir(p) <> "" Then ResolveSignaturePath = p: Exit Function
     End If
 
-    If Dir(base & FIRMA_PNG) <> "" Then ResolveSignaturePath = base & FIRMA_PNG: Exit Function
-    If Dir(base & FIRMA_JPG) <> "" Then ResolveSignaturePath = base & FIRMA_JPG: Exit Function
+    If dir(base & FIRMA_PNG) <> "" Then ResolveSignaturePath = base & FIRMA_PNG: Exit Function
+    If dir(base & FIRMA_JPG) <> "" Then ResolveSignaturePath = base & FIRMA_JPG: Exit Function
 End Function
 
 Private Sub InserisciFirmaImmagine(ByVal sh As Worksheet)

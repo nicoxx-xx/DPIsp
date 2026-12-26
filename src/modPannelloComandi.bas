@@ -18,9 +18,9 @@ Attribute VB_Name = "modPannelloComandi"
 Option Explicit
 
 Public Const CREDITS As String = "Under GNU GPLv3 (see LICENSE_GPL), Copyright (c) 2026 Domenico Longo"
-Public Const APPVER As String = "v1.1.0"
+Public Const APPVER As String = "v1.1.2"
 Public Const MOD_BUTTON_PANEL_VERSION As String = "v2.7.2"
-Public Const MOD_MOUSESCROLL_VERSION As String = "v1.1.0"
+Public Const MOD_MOUSESCROLL_VERSION As String = "v1.1.2"
 
 Public gRibbon As Object ' popolato da OnRibbonLoad
 
@@ -239,7 +239,7 @@ Public Sub CreaPannelloComandi()
     Dim sx As Double, sy As Double, scaleF As Double
     
     logoTPath = ThisWorkbook.path & "\LogoCNSAS.png"
-    If Dir(logoTPath) = "" Then Exit Sub
+    If dir(logoTPath) = "" Then Exit Sub
     Set logoT = sh.Shapes.AddShape(msoShapeRectangle, 1130, 460, 120, 120): logoT.Name = "LogoThick"
     
     On Error Resume Next

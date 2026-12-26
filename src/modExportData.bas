@@ -185,7 +185,7 @@ Private Function PickSavePathXlsx(ByVal defaultName As String, ByRef outPath As 
         End If
         
         ' Se esiste, chiedi cosa fare
-        If Len(Dir$(p, vbNormal)) > 0 Then
+        If Len(dir$(p, vbNormal)) > 0 Then
             ans = MsgBox( _
                     "Il file esiste già:" & vbCrLf & p & vbCrLf & vbCrLf & _
                     "Vuoi sovrascriverlo?", _

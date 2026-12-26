@@ -582,7 +582,7 @@ Private Sub AddForm(ByVal uForm As MSForms.UserForm _
     Set subControls = New Collection
     m_controls.Add subControls, keyValue
     '
-    Dim frmCtrl As MSForms.Control
+    Dim frmCtrl As MSForms.control
     '
     For Each frmCtrl In uForm.Controls
         subControls.Add MouseOverControl.CreateFromControl(frmCtrl, hWndForm)
@@ -609,7 +609,7 @@ Private Sub RemoveForm(ByVal hWndForm As LongPtr)
         m_isLastComboOn = False
         m_tbCache.valid = False
     End If
-    If m_hWndAllForms.Count = 0 Then UnHookMouse
+    If m_hWndAllForms.count = 0 Then UnHookMouse
 End Sub
 
 '*******************************************************************************
@@ -710,7 +710,7 @@ Public Sub ProcessMouseData(ByVal ncode As Long _
     On Error GoTo Fail 'An error must not leave the hook disarmed for good
     '
     RemoveDestroyedForms
-    If m_hWndAllForms.Count = 0 Then
+    If m_hWndAllForms.count = 0 Then
         UnHookMouse
         Exit Sub
     End If
@@ -987,7 +987,7 @@ Private Sub ScrollY(ByVal ctrl As Object, ByRef scrollAmount As SCROLL_AMOUNT)
             Call ListScrollY(ctrl, scrollAmount, ctrlType)
         Case ctFrame, ctPage, ctMulti, ctForm
             If ctrlType = ctMulti Then
-                If ctrl.Pages.Count = 0 Then
+                If ctrl.pages.count = 0 Then
                     ScrollY ctrl.Parent, scrollAmount
                     Exit Sub
                 End If
@@ -1153,7 +1153,7 @@ Private Sub TBoxScrollY(ByVal tbox As MSForms.TextBox _
     Dim wasCached As Boolean: wasCached = IsTBoxMetricsCached(tbox, hF3)
     If Not wasCached Then MeasureTBoxMetrics tbox, hF3
     '
-    If m_tbCache.linesPerPage <= 0 Or m_tbCache.linesPerPage >= tbox.LineCount Or m_tbCache.hmPerLine <= 0 Then
+    If m_tbCache.linesPerPage <= 0 Or m_tbCache.linesPerPage >= tbox.lineCount Or m_tbCache.hmPerLine <= 0 Then
         If Not wasCached Then
             tbox.SelStart = selectionStart
             tbox.SelLength = selectionLength
@@ -1164,13 +1164,13 @@ Private Sub TBoxScrollY(ByVal tbox As MSForms.TextBox _
     '
     Dim adjY As Long: adjY = UnwrapTBoxCoord(startY, m_tbCache.topAdjust)
     Dim rawTop As Single: rawTop = startLine - (adjY - m_tbCache.minY) / m_tbCache.hmPerLine
-    Dim maxTop As Long: maxTop = tbox.LineCount - m_tbCache.linesPerPage
+    Dim maxTop As Long: maxTop = tbox.lineCount - m_tbCache.linesPerPage
     '
     'Self-heal if cached metrics drifted (e.g. form moved to monitor with different DPI)
     If wasCached And (rawTop < -1! Or rawTop > maxTop + 1!) Then
         MeasureTBoxMetrics tbox, hF3
         wasCached = False
-        If m_tbCache.linesPerPage <= 0 Or m_tbCache.linesPerPage >= tbox.LineCount Or m_tbCache.hmPerLine <= 0 Then
+        If m_tbCache.linesPerPage <= 0 Or m_tbCache.linesPerPage >= tbox.lineCount Or m_tbCache.hmPerLine <= 0 Then
             tbox.SelStart = selectionStart
             tbox.SelLength = selectionLength
             passToParent = True
@@ -1178,7 +1178,7 @@ Private Sub TBoxScrollY(ByVal tbox As MSForms.TextBox _
         End If
         adjY = UnwrapTBoxCoord(startY, m_tbCache.topAdjust)
         rawTop = startLine - (adjY - m_tbCache.minY) / m_tbCache.hmPerLine
-        maxTop = tbox.LineCount - m_tbCache.linesPerPage
+        maxTop = tbox.lineCount - m_tbCache.linesPerPage
     End If
     '
     Dim topLine As Long: topLine = CLng(rawTop)
@@ -1280,11 +1280,11 @@ Private Function IsTBoxMetricsCached(ByVal tbox As MSForms.TextBox _
     With m_tbCache
         If Not .valid Then Exit Function
         If .tbPtr <> ObjPtr(tbox) Or .containerHwnd <> hF3 Then Exit Function
-        If .lineCount <> tbox.LineCount Or .textLen <> tbox.TextLength Then Exit Function
+        If .lineCount <> tbox.lineCount Or .textLen <> tbox.TextLength Then Exit Function
         If .tbHeight <> tbox.Height Or .tbWidth <> tbox.Width Then Exit Function
-        If .scrollBars <> tbox.ScrollBars Or .wordWrap <> tbox.WordWrap Then Exit Function
-        If .specialEffect <> tbox.SpecialEffect Or .borderStyle <> tbox.BorderStyle Then Exit Function
-        If .selectionMargin <> tbox.SelectionMargin Or .passwordChar <> tbox.PasswordChar Then Exit Function
+        If .scrollBars <> tbox.scrollBars Or .wordWrap <> tbox.wordWrap Then Exit Function
+        If .specialEffect <> tbox.specialEffect Or .borderStyle <> tbox.borderStyle Then Exit Function
+        If .selectionMargin <> tbox.selectionMargin Or .passwordChar <> tbox.passwordChar Then Exit Function
         If .parentZoom <> GetTBoxTotalZoom(tbox) Then Exit Function
         With tbox.Font
             If m_tbCache.fontSize <> .Size Or m_tbCache.fontWeight <> .Weight _
@@ -1299,7 +1299,7 @@ End Function
 '*******************************************************************************
 Private Sub MeasureTBoxMetrics(ByVal tbox As MSForms.TextBox _
                              , ByVal hF3 As LongPtr)
-    Dim lc As Long: lc = tbox.LineCount
+    Dim lc As Long: lc = tbox.lineCount
     Dim pZoom As Long: pZoom = GetTBoxTotalZoom(tbox)
     Dim fName As String: fName = tbox.Font.Name
     Dim fSize As Single: fSize = tbox.Font.Size
@@ -1365,12 +1365,12 @@ Private Sub MeasureTBoxMetrics(ByVal tbox As MSForms.TextBox _
         .fontSize = fSize
         .fontWeight = fWeight
         .fontItalic = fItalic
-        .scrollBars = tbox.ScrollBars
-        .wordWrap = tbox.WordWrap
-        .specialEffect = tbox.SpecialEffect
-        .borderStyle = tbox.BorderStyle
-        .selectionMargin = tbox.SelectionMargin
-        .passwordChar = tbox.PasswordChar
+        .scrollBars = tbox.scrollBars
+        .wordWrap = tbox.wordWrap
+        .specialEffect = tbox.specialEffect
+        .borderStyle = tbox.borderStyle
+        .selectionMargin = tbox.selectionMargin
+        .passwordChar = tbox.passwordChar
         .parentZoom = pZoom
         .minY = minY
         .linesPerPage = linesPerPage
@@ -1407,7 +1407,7 @@ Private Sub ScrollX(ByVal ctrl As Object, ByRef scrollAmount As SCROLL_AMOUNT)
             Call ListScrollX(ctrl, scrollAmount)
         Case ctFrame, ctPage, ctMulti, ctForm
             If ctrlType = ctMulti Then
-                If ctrl.Pages.Count = 0 Then
+                If ctrl.pages.count = 0 Then
                     ScrollX ctrl.Parent, scrollAmount
                     Exit Sub
                 End If
@@ -1528,7 +1528,7 @@ Private Function ListCanScrollX(ByVal lbox As Object) As Boolean
             Dim part As String
             If i <= UBound(parts) Then part = Trim$(parts(i)) Else part = vbNullString
             If LenB(part) > 0 Then
-                totalWidth = totalWidth + Val(Replace$(part, ",", "."))
+                totalWidth = totalWidth + val(Replace$(part, ",", "."))
             Else
                 totalWidth = totalWidth + lbox.Width
             End If
@@ -1536,9 +1536,9 @@ Private Function ListCanScrollX(ByVal lbox As Object) As Boolean
     End If
     '
     Dim borderWidth As Single
-    If lbox.SpecialEffect <> fmSpecialEffectFlat Then
+    If lbox.specialEffect <> fmSpecialEffectFlat Then
         borderWidth = BORDER_3D_PT
-    ElseIf lbox.BorderStyle = fmBorderStyleSingle Then
+    ElseIf lbox.borderStyle = fmBorderStyleSingle Then
         borderWidth = BORDER_SINGLE_PT
     End If
     ListCanScrollX = (totalWidth > lbox.Width - borderWidth)
@@ -1558,7 +1558,7 @@ Private Sub Zoom(ByVal ctrl As Object, ByRef scrollAmount As SCROLL_AMOUNT _
             Exit Sub
         Case ctFrame, ctPage, ctMulti, ctForm
             If ctrlType = ctMulti Then
-                If ctrl.Pages.Count = 0 Then
+                If ctrl.pages.count = 0 Then
                     Zoom ctrl.Parent, scrollAmount, zoomDelta
                     Exit Sub
                 End If

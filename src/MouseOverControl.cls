@@ -109,9 +109,9 @@ Friend Sub MouseProc(ByVal ncode As Long _
 End Sub
 
 #If VBA7 Then
-Public Function CreateFromControl(ByVal formControl As MSForms.Control, ByVal hWndForm As LongPtr) As MouseOverControl
+Public Function CreateFromControl(ByVal formControl As MSForms.control, ByVal hWndForm As LongPtr) As MouseOverControl
 #Else
-Public Function CreateFromControl(ByVal formControl As MSForms.Control, ByVal hWndForm As Long) As MouseOverControl
+Public Function CreateFromControl(ByVal formControl As MSForms.control, ByVal hWndForm As Long) As MouseOverControl
 #End If
     Dim moControl As MouseOverControl
     Set moControl = New MouseOverControl
@@ -131,9 +131,9 @@ Public Function CreateFromForm(ByVal uForm As MSForms.UserForm, ByVal hWndForm A
 End Function
 
 #If VBA7 Then
-Public Sub InitFromControl(ByVal formControl As MSForms.Control, ByVal hWndForm As LongPtr)
+Public Sub InitFromControl(ByVal formControl As MSForms.control, ByVal hWndForm As LongPtr)
 #Else
-Public Sub InitFromControl(ByVal formControl As MSForms.Control, ByVal hWndForm As Long)
+Public Sub InitFromControl(ByVal formControl As MSForms.control, ByVal hWndForm As Long)
 #End If
     Set m_control = formControl
     m_hWndForm = hWndForm

@@ -18,6 +18,7 @@ Attribute VB_Exposed = False
 
 
 
+
 ' ==============================
 ' Copyright (C) 2026 Domenico Longo
 '
@@ -1469,7 +1470,7 @@ Private Sub cboDP_Year_Change()
     If IsNumeric(cboDP_Year.value) Then
         mDP_Year = CLng(cboDP_Year.value)
         If mDP_Year < 1900 Then mDP_Year = 1900
-        If mDP_Year > 2099 Then mDP_Year = 2099
+        If mDP_Year > 2200 Then mDP_Year = 2200
         RefreshDP_Days
         UpdateDP_Title
     End If
